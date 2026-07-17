@@ -1,0 +1,7 @@
+{
+    "airun.settings": {
+        "workspaceId": "74e49987-f3eb-4db1-8585-bb2fe234fa90"
+    },
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "interactive"
+}

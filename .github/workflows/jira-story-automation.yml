@@ -1,0 +1,38 @@
+name: Create Jira Story from Agent Output
+
+on:
+  workflow_dispatch:
+    inputs:
+      summary:
+        description: Story summary
+        required: true
+        type: string
+      description:
+        description: Story description
+        required: false
+        default: Created from repository automation
+        type: string
+
+jobs:
+  create-jira-story:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Create Jira issue
+        env:
+          JIRA_URL: ${{ secrets.JIRA_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_PROJECT_KEY: ${{ secrets.JIRA_PROJECT_KEY }}
+        run: |
+          python scripts/create_jira_story.py \
+            --summary "${{ github.event.inputs.summary }}" \
+            --description "${{ github.event.inputs.description }}" \
+            --project-key "$JIRA_PROJECT_KEY" \
+            --issue-type "Story"
