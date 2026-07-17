@@ -1,0 +1,15 @@
+# Gradle
+.gradle/
+
+# Build output
+build/
+
+# JAR files
+*.jar
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
