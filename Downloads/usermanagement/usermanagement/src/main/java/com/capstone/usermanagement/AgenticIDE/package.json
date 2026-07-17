@@ -1,0 +1,13 @@
+{
+  "name": "agentic-ide-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic IDE landing page with Playwright verification",
+  "scripts": {
+    "start": "npx --yes serve -l 5500 .",
+    "test:record": "node testing/record-demo.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}
